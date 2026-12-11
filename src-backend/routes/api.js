@@ -109,7 +109,7 @@ router.get('/update', requireAdmin, async (req, res) => {
   try {
     logger.info('Actualización por cron solicitada');
     // El cron sí intenta el barrido completo (incluye FDroid/Steam)
-    await gamesService.updateAll({ full: true });
+    await gamesService.updateAll({ full: true, force: true });
     const { games, lastUpdated } = await gamesService.getGames();
     res.json({
       success: true,
@@ -127,7 +127,7 @@ router.get('/update', requireAdmin, async (req, res) => {
 router.post('/refresh', requireAdmin, async (req, res) => {
   try {
     logger.info('Actualización manual solicitada');
-    await gamesService.updateAll({ full: true });
+    await gamesService.updateAll({ full: true, force: true });
     const { games, lastUpdated } = await gamesService.getGames();
     res.json({
       success: true,

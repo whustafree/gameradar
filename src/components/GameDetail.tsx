@@ -173,6 +173,11 @@ export default function GameDetail({
               src={game.image}
               alt={game.title}
               className="detail-header-img"
+              loading={game.image ? 'eager' : 'lazy'}
+              decoding="async"
+              fetchPriority="high"
+              width="800"
+              height="400"
               onError={e => { (e.target as HTMLImageElement).src = 'https://placehold.co/400x200/11111b/ef4444?text=GameRadar'; }}
             />
           ) : (
@@ -326,7 +331,7 @@ export default function GameDetail({
                   onClick={() => { if (onOpenGame) onOpenGame(sg); }}
                 >
                   <img
-                    src={sg.image} alt={sg.title} className="detail-similar-img" loading="lazy"
+                    src={sg.image} alt={sg.title} className="detail-similar-img" loading="lazy" decoding="async" width="200" height="112"
                     onError={e => {
                       (e.target as HTMLImageElement).src = `https://placehold.co/200x100/11111b/ef4444?text=${encodeURIComponent(sg.title.slice(0, 15))}`;
                     }}

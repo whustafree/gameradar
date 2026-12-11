@@ -143,7 +143,7 @@ export default function Header({
                         }
                       }}
                     >
-                      <img src={g.image} alt="" className="search-suggestion-icon"
+                      <img src={g.image} alt="" className="search-suggestion-icon" loading="lazy" decoding="async" width="24" height="24"
                         onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
                       />
                       <span className="search-suggestion-text">{g.title}</span>

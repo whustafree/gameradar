@@ -6,9 +6,7 @@
  */
 
 const express = require('express');
-const cors = require('cors');
 const compression = require('compression');
-const helmet = require('helmet');
 const path = require('path');
 
 // Cargar .env solo si no estamos en Vercel (Vercel injecta las env vars)
@@ -21,19 +19,22 @@ const gamesService = require('../src-backend/services/games');
 const apiRoutes = require('../src-backend/routes/api');
 const errorHandler = require('../src-backend/middleware/errorHandler');
 const rateLimiter = require('../src-backend/middleware/rateLimiter');
+const { corsMiddleware, securityHeaders } = require('../src-backend/middleware/security');
 const logger = require('../src-backend/utils/logger');
 
 const app = express();
 
-// Middleware
-app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false }));
-app.use(compression());
-app.use(cors());
-app.use(express.json());
-app.use(rateLimiter);
+// Detrás del proxy de Vercel, req.ip es la IP del proxy.
+app.set('trust proxy', 1);
 
-// API routes
-app.use('/api', apiRoutes);
+// Middleware
+app.use(securityHeaders);
+app.use(corsMiddleware);
+app.use(compression());
+app.use(express.json());
+
+// Rate limit solo para la API (los estáticos los sirve Vercel aparte).
+app.use('/api', rateLimiter, apiRoutes);
 
 // Health check
 app.get('/health', (req, res) => {

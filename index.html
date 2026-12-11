@@ -24,22 +24,7 @@
 
     <!-- Aplica tema/acento ANTES del primer paint: sin esto el body pinta
          blanco hasta que React monta (las variables viven bajo [data-theme]). -->
-    <script>
-      (function () {
-        try {
-          var THEMES = ['dark', 'amoled', 'light'];
-          var theme = localStorage.getItem('fgh_theme_v1');
-          if (THEMES.indexOf(theme) === -1) theme = 'dark';
-          var accent = localStorage.getItem('fgh_accent_v1') || 'violet';
-          var root = document.documentElement;
-          root.setAttribute('data-theme', theme);
-          root.setAttribute('data-accent', accent);
-          root.style.colorScheme = theme === 'light' ? 'light' : 'dark';
-        } catch (e) {
-          /* localStorage bloqueado: quedan los valores por defecto del HTML */
-        }
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
 
     <link rel="manifest" href="/manifest.json" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />

@@ -194,6 +194,8 @@ export default function GameCard({
           alt={game.title}
           loading="lazy"
           decoding="async"
+          width="400"
+          height="225"
           onError={e => {
             (e.target as HTMLImageElement).src =
               `https://placehold.co/300x150/11111b/ef4444?text=${encodeURIComponent(game.title.slice(0, 20))}`;
@@ -273,6 +275,8 @@ export default function GameCard({
               alt=""
               loading="lazy"
               decoding="async"
+              width="52"
+              height="52"
               onError={e => { (e.target as HTMLImageElement).style.visibility = 'hidden'; }}
             />
           )}

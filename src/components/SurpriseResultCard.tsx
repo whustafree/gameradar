@@ -21,6 +21,9 @@ export default function SurpriseResultCard({
         className="surprise-result-img"
         loading="lazy"
         decoding="async"
+        fetchPriority="high"
+        width="800"
+        height="280"
         onError={e => {
           (e.target as HTMLImageElement).src =
             `https://placehold.co/400x140/11111b/ef4444?text=${encodeURIComponent(game.title.slice(0, 20))}`;

@@ -1,8 +1,7 @@
 const express = require('express');
-const cors = require('cors');
 const compression = require('compression');
-const helmet = require('helmet');
 const path = require('path');
+const fs = require('fs');
 const cron = require('node-cron');
 require('dotenv').config();
 
@@ -12,21 +11,29 @@ const gamesService = require('./src-backend/services/games');
 const apiRoutes = require('./src-backend/routes/api');
 const errorHandler = require('./src-backend/middleware/errorHandler');
 const rateLimiter = require('./src-backend/middleware/rateLimiter');
+const { corsMiddleware, securityHeaders } = require('./src-backend/middleware/security');
 
 const app = express();
 
+// Detrás de Render/Vercel req.ip es la IP del proxy; sin esto el rate limit
+// se comparte entre todos los usuarios.
+app.set('trust proxy', 1);
+
 // Middleware
-app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false }));
+app.use(securityHeaders);
+app.use(corsMiddleware);
 app.use(compression());
-app.use(cors());
 app.use(express.json());
-app.use(rateLimiter);
+
+// El rate limit aplica solo a la API: los assets del PWA no deben consumirlo.
+app.use('/api', rateLimiter, apiRoutes);
 
 // Archivos estáticos
 app.use(express.static('public'));
-
-// Rutas API
-app.use('/api', apiRoutes);
+// Build de Vite (si existe): la app completa se puede servir desde este
+// servidor (Render/self-host); Vercel sirve dist por su cuenta.
+const distDir = path.join(__dirname, 'dist');
+app.use(express.static(distDir, { index: false }));
 
 // Ruta del panel de administración
 app.get('/stats', (req, res) => {
@@ -36,6 +43,16 @@ app.get('/stats', (req, res) => {
 // Health check
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
+// Fallback SPA: cualquier ruta que no sea API devuelve index.html
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api') || req.path === '/health' || req.path === '/stats') {
+    return next();
+  }
+  const indexFile = path.join(distDir, 'index.html');
+  if (!fs.existsSync(indexFile)) return next();
+  res.sendFile(indexFile);
 });
 
 // Error handler

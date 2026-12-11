@@ -12,6 +12,7 @@ const steamService = require('./steam');
 const telegramService = require('./telegram');
 const instagramService = require('./instagram');
 const cacheManager = require('../utils/cache');
+const config = require('../config');
 const statsManager = require('../utils/stats');
 const logger = require('../utils/logger');
 
@@ -77,6 +78,17 @@ class GamesService {
   }
 
   async _doUpdate(options = {}) {
+    // Evita scrapes redundantes: si la caché es fresca, no golpear las
+    // fuentes (cada cold start de Render/Vercel dispara updateAll).
+    if (!options.force) {
+      const last = cacheManager.getLastUpdated();
+      const ttlMs = config.app.updateIntervalHours * 60 * 60 * 1000;
+      if (last && cacheManager.getGames().length > 0 && (Date.now() - new Date(last).getTime()) < ttlMs) {
+        logger.info('Caché fresca, se omite actualización automática');
+        return;
+      }
+    }
+
     const startTime = Date.now();
     statsManager.incrementScans();
     

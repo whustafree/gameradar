@@ -1,4 +1,26 @@
 # Changelog - GameRadar
+## v2.9.1 (2026-12-11) — Producción, seguridad y rendimiento
+### 🔒 Seguridad
+- **Rate limit sólo en `/api`**: los assets del PWA ya no consumen el cupo.
+- **`trust proxy`** activado: detrás de Render/Vercel el límite ahora es por IP
+  real y no uno compartido entre todos los usuarios.
+- **CORS con allowlist** (`ALLOWED_ORIGINS`) en lugar de aceptar cualquier
+  origen; se mantienen los previews de Vercel y el WebView de Capacitor.
+- **CSP activa** con Helmet y cabeceras equivalentes en Vercel para el HTML
+  estático. El bootstrap de tema pasa a `public/theme-init.js` para no
+  necesitar `unsafe-inline` en scripts.
+### ⚡ Rendimiento
+- Cache-freshness: `updateAll()` se omite si la caché tiene menos de
+  `UPDATE_INTERVAL_HOURS`; el cron y el refresh manual pasan `force: true`.
+- Imágenes con `width`/`height`, `decoding="async"` y prioridad correcta;
+  portada del detalle en `eager`/`high` para mejorar el LCP.
+- El service worker ya no precachea `/vite.svg` (no existía) y usa el icono
+  real en las notificaciones push.
+### 🛠️ Infra
+- `npm start` explícito y `server.js` sirve el build de Vite con fallback SPA
+  cuando `dist/` existe (Render/self-host).
+- Render compila el frontend (`npm ci && npm run build`).
+
 
 ## v2.9.0 (2026-10-19) — Filtro de tiendas y layout bajo las barras
 

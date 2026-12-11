@@ -16,6 +16,9 @@ export default function GameOfDayCard({ game, language, onOpen }: GameOfDayCardP
         className="game-of-day-bg"
         loading="lazy"
         decoding="async"
+        fetchPriority="high"
+        width="1200"
+        height="360"
         onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
       />
       <div className="game-of-day-content">
