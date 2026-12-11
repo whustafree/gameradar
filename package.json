@@ -1,7 +1,7 @@
 {
   "name": "gameradar-react",
   "private": true,
-  "version": "2.9.0",
+  "version": "2.9.1",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -9,7 +9,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:backend": "npx jest src-backend/__tests__/ --forceExit 2>&1"
+    "test:backend": "npx jest src-backend/__tests__/ --forceExit 2>&1",
+    "start": "node server.js",
+    "dev:server": "node server.js"
   },
   "dependencies": {
     "@capacitor/android": "^8.4.0",

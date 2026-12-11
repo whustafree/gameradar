@@ -35,6 +35,8 @@ export default function EndingSoonSection({ games, language, onOpen }: EndingSoo
               className="timeline-item-img"
               loading="lazy"
               decoding="async"
+              width="200"
+              height="100"
               onError={e => {
                 (e.target as HTMLImageElement).src =
                   `https://placehold.co/200x100/11111b/ef4444?text=${encodeURIComponent(game.title.slice(0, 15))}`;

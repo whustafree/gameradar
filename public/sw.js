@@ -17,7 +17,8 @@ const CACHE_NAMES = {
 const PRECACHE_URLS = [
   '/',
   '/index.html',
-  '/vite.svg',
+  '/manifest.json',
+  '/theme-init.js',
 ];
 
 // Instalación: Cachear shell + assets críticos
@@ -200,8 +201,8 @@ self.addEventListener('push', (event) => {
     event.waitUntil(
       self.registration.showNotification(data.notification?.title || 'GameRadar', {
         body: data.notification?.body || '¡Nuevos juegos gratuitos disponibles!',
-        icon: data.notification?.icon || '/vite.svg',
-        badge: '/vite.svg',
+        icon: data.notification?.icon || '/icons/icon-192.png',
+        badge: '/icons/icon-192.png',
         tag: 'new-games',
         requireInteraction: true,
         vibrate: data.notification?.vibrate || [100, 50, 100],
@@ -216,7 +217,7 @@ self.addEventListener('push', (event) => {
     event.waitUntil(
       self.registration.showNotification('GameRadar', {
         body: event.data.text(),
-        icon: '/vite.svg',
+        icon: '/icons/icon-192.png',
       })
     );
   }
